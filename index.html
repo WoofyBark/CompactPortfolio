@@ -20,7 +20,7 @@ h1{font-size:clamp(54px,8vw,92px);line-height:.98;letter-spacing:-.075em;margin:
 .quote{font-family:'Playfair Display',serif;font-style:italic;color:var(--ink);font-size:22px;margin:25px 0 28px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:12px 18px;border-radius:13px;background:var(--pink);color:var(--ink);font-weight:800;font-size:13px;border:1px solid var(--pink)}.btn.alt{background:var(--pale);color:var(--ink);border:1px solid var(--line)}
 .art{height:360px;border-radius:30px;background:var(--pink);position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
-.art svg{width:100%;height:100%;position:absolute;inset:0}.art-label{position:absolute;bottom:18px;right:18px;background:var(--pale);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.08em}
+.art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.art-credit{position:absolute;bottom:18px;left:18px;background:var(--pale);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.03em}.art-credit a{text-decoration:underline}.art-label{position:absolute;bottom:18px;right:18px;background:var(--pale);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:10px;font-weight:800;letter-spacing:.08em}
 section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:var(--ink);font-weight:800}.section-head h2{font-size:31px;letter-spacing:-.055em;margin:7px 0 0}.section-note{font-size:12px;color:var(--muted)}
 .about-card,.repo-card,.friend-card{background:var(--pale);border:1px solid var(--line);border-radius:20px}
 .about-card{padding:25px 28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.about-card p{color:var(--muted);line-height:1.8;font-size:14px;margin:0}.tags{display:flex;gap:8px;flex-wrap:wrap;align-content:start}.tag{padding:8px 11px;border-radius:99px;background:var(--pink);color:var(--ink);font-size:11px;font-weight:800}
@@ -52,27 +52,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
 <p class="intro">I'm a transgender girl who likes to make AI slop for fun! I mostly create <strong>AI-assisted software</strong> and publish it through <strong>Astral Laboratories</strong> — a nonprofit, open-source project built around making useful things and sharing them with everyone.</p>
 <div class="quote">“Rebuilding the world.”</div>
 <div class="actions"><a class="btn" href="#work">Explore my projects ↗</a><a class="btn alt" href="https://github.com/WoofyBark" target="_blank" rel="noreferrer">Find me on GitHub</a></div></div>
-<div class="art" role="img" aria-label="Original anime-inspired illustration of two friends">
-<svg viewBox="0 0 420 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<circle cx="210" cy="170" r="132" fill="#fff5fa" opacity=".55"/><path d="M43 286 Q80 235 130 270 T240 265 T380 280 L420 360H0Z" fill="#28232b"/>
-<!-- left character hair and body -->
-<path d="M66 360 Q63 275 105 250 Q150 225 190 265 Q218 300 211 360Z" fill="#28232b"/>
-<path d="M91 151 Q78 65 151 49 Q223 38 235 126 L220 230 L96 225Z" fill="#28232b"/>
-<ellipse cx="159" cy="157" rx="62" ry="78" fill="#fff5fa"/>
-<path d="M97 142 Q90 60 157 51 Q225 49 231 132 Q203 102 171 105 Q133 111 97 142Z" fill="#28232b"/>
-<path d="M100 115 Q68 79 104 49 Q93 95 132 80 Q113 45 145 26 Q133 73 173 64 Q202 48 194 20 Q240 71 222 130 Q195 98 167 101 Q130 104 100 142Z" fill="#ef8fbd"/>
-<path d="M129 161 Q143 149 155 162 M174 162 Q188 149 201 161" stroke="#28232b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M153 191 Q168 203 183 190" stroke="#ef8fbd" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M113 223 Q155 246 203 222 L221 360H83Z" fill="#ef8fbd"/><path d="M128 245 L158 274 L190 245" stroke="#fff5fa" stroke-width="7" fill="none"/>
-<!-- right character -->
-<path d="M220 360 Q216 282 263 251 Q314 220 361 265 Q390 300 386 360Z" fill="#28232b"/>
-<path d="M250 153 Q240 78 305 64 Q377 57 386 139 L373 231 L251 226Z" fill="#28232b"/>
-<ellipse cx="316" cy="161" rx="61" ry="77" fill="#fff5fa"/>
-<path d="M254 145 Q242 71 311 64 Q377 61 381 145 Q350 108 319 113 Q282 116 254 145Z" fill="#28232b"/>
-<path d="M253 120 Q222 85 259 41 Q251 90 289 82 Q273 36 311 17 Q298 66 336 60 Q370 48 361 19 Q407 69 382 139 Q353 111 321 112 Q285 112 253 145Z" fill="#ef8fbd"/>
-<path d="M286 164 Q299 151 311 164 M331 164 Q345 151 357 164" stroke="#28232b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M308 193 Q323 204 339 191" stroke="#ef8fbd" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M269 235 Q315 252 361 233 L390 360H241Z" fill="#ef8fbd"/><path d="M284 252 L315 280 L345 252" stroke="#fff5fa" stroke-width="7" fill="none"/>
-<path d="M72 64l8 17 18 8-18 8-8 18-8-18-18-8 18-8zM360 40l6 13 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff5fa"/>
-</svg><div class="art-label">A LITTLE MORE MAGIC</div></div>
+<div class="art">
+<img src="https://cdn.piapro.jp/thumb_i/uu/uuuoeepupsb205a5_20240622005330_0860_0600.jpg" alt="Hatsune Miku and Kasane Teto in a colourful Mesmerizer-inspired illustration" loading="eager" decoding="async">
+<div class="art-credit">ART: <a href="https://piapro.jp/t/wgI-" target="_blank" rel="noopener noreferrer">Yudoufu on Piapro</a></div>
+<div class="art-label">MIKU × TETO</div></div>
 </header>
 <section id="about"><div class="section-head"><div><div class="kicker">A little introduction</div><h2>Behind the screen</h2></div><div class="section-note">curious mind · open-source heart</div></div>
 <div class="about-card"><p>Most of my time goes into building software, experimenting with ideas, and seeing how far a tiny concept can go. I enjoy the messy process of turning “what if?” into something people can actually use. A lot of that work lives under the Astral Laboratories name.</p><div class="tags"><span class="tag">AI-assisted development</span><span class="tag">Open source</span><span class="tag">Web projects</span><span class="tag">Learning by building</span><span class="tag">Astral Laboratories</span></div></div></section>
