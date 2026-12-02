@@ -27,7 +27,21 @@ section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-bet
 .repos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.repo-card{padding:19px 20px;transition:.2s}.repo-card:hover{transform:translateY(-3px);border-color:var(--pink)}.repo-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.repo-name{font-weight:800;font-size:15px}.repo-arrow{color:var(--pink)}.repo-desc{font-size:12px;color:var(--muted);line-height:1.6;margin:11px 0 16px;min-height:38px}.repo-meta{display:flex;gap:14px;color:var(--muted);font-size:11px}.language{width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--pink);margin-right:5px}
 .loading,.empty{grid-column:1/-1;color:var(--muted);font-size:13px;padding:22px;border:1px dashed var(--line);border-radius:18px;text-align:center}
 .friend-card{padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.friend-card h3{font-size:21px;margin:0 0 8px;letter-spacing:-.04em}.friend-card p{color:var(--muted);font-size:13px;margin:0}.soon{font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--ink);background:var(--pink);padding:9px 12px;border-radius:99px;white-space:nowrap}
-footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+
+/* Server status */
+.server-panel{background:var(--pale);border:1px solid var(--line);border-radius:20px;padding:22px}
+.server-status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-bottom:18px}
+.server-status .dot{flex:none}.server-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0}
+.metric-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800}
+.metric-value{font-size:25px;font-weight:800;letter-spacing:-.05em;margin:13px 0 4px}
+.metric-sub{font-size:10px;color:var(--muted)}
+.meter{height:6px;border-radius:99px;background:rgba(40,35,43,.1);overflow:hidden;margin-top:12px}
+.meter span{display:block;height:100%;width:0;background:var(--pink);border-radius:99px;transition:width .4s}
+.server-foot{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.6}
+@media(max-width:720px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-value{font-size:22px}}
+@media(max-width:390px){.server-grid{grid-template-columns:1fr}}
+\nfooter{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
 .gate{position:fixed;inset:0;z-index:20;background:var(--ink);display:grid;place-items:center;padding:22px}.gate[hidden]{display:none}.gate-panel{width:min(510px,100%);background:var(--pale);color:var(--ink);border-radius:24px;padding:30px;border:2px solid var(--pink)}.gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.gate h2{font-size:34px;letter-spacing:-.06em;margin:10px 0}.gate p{font-size:14px;line-height:1.75;color:var(--muted)}.gate-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}.gate-actions a{font-size:12px;font-weight:800;text-decoration:underline}.gate button{border:0;border-radius:12px;padding:13px 18px;background:var(--pink);color:var(--ink);font-weight:800;cursor:pointer}.gate button:disabled{opacity:.45;cursor:not-allowed}.agree-row{display:flex;align-items:flex-start;gap:10px;font-size:12px;font-weight:700;margin-top:20px}.agree-row input{accent-color:var(--pink);width:16px;height:16px;flex:none}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding:60px 0 35px;gap:25px}.art{height:285px}.navlinks{gap:13px;font-size:11px}.about-card{grid-template-columns:1fr}.repos{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:8px}.friend-card{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 </style>
@@ -44,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
  </div>
 </div>
 <div class="wrap">
-<nav><a class="brand" href="#">claire<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#work">My work</a><a href="#friends">Friends</a><a href="./legal/">Legal</a><a href="https://github.com/WoofyBark" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav>
+<nav><a class="brand" href="#">claire<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#work">My work</a><a href="#server">Server</a><a href="#friends">Friends</a><a href="./legal/">Legal</a><a href="https://github.com/WoofyBark" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav>
 <main>
 <header class="hero">
 <div><div class="eyebrow"><span class="dot"></span> just a girl making things on the internet</div>
@@ -60,12 +74,36 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
 <section id="about"><div class="section-head"><div><div class="kicker">A little introduction</div><h2>Behind the screen</h2></div><div class="section-note">curious mind · open-source heart</div></div>
 <div class="about-card"><p>Most of my time goes into building software, experimenting with ideas, and seeing how far a tiny concept can go. I enjoy the messy process of turning “what if?” into something people can actually use. A lot of that work lives under the Astral Laboratories name.</p><div class="tags"><span class="tag">AI-assisted development</span><span class="tag">Open source</span><span class="tag">Web projects</span><span class="tag">Learning by building</span><span class="tag">Astral Laboratories</span></div></div></section>
 <section id="work"><div class="section-head"><div><div class="kicker">Things I've been making</div><h2>Recent repositories</h2></div><div class="section-note">pulled live from GitHub</div></div><div class="repos" id="repos"><div class="loading">A moment… fetching my latest projects</div></div></section>
-<section id="friends"><div class="section-head"><div><div class="kicker">The people around me</div><h2>My little corner</h2></div></div><div class="friend-card"><div><h3>Friends & favourite people</h3><p>A space for the lovely people I meet along the way. This little area is still being put together.</p></div><span class="soon">COMING SOON</span></div></section>
+
+<section id="server"><div class="section-head"><div><div class="kicker">Live system telemetry</div><h2>Server statistics</h2></div><div class="section-note">refreshes every 15 seconds</div></div>
+<div class="server-panel">
+ <div class="server-status"><span class="dot" id="server-dot"></span><span id="server-state">Checking for a stats endpoint…</span></div>
+ <div class="server-grid">
+  <div class="metric"><div class="metric-head"><span>CPU</span><span id="cpu-percent">—</span></div><div class="metric-value" id="cpu-value">—</div><div class="metric-sub" id="cpu-sub">Usage</div><div class="meter"><span id="cpu-bar"></span></div></div>
+  <div class="metric"><div class="metric-head"><span>Memory</span><span id="memory-percent">—</span></div><div class="metric-value" id="memory-value">—</div><div class="metric-sub" id="memory-sub">Used / total</div><div class="meter"><span id="memory-bar"></span></div></div>
+  <div class="metric"><div class="metric-head"><span>Disk</span><span id="disk-percent">—</span></div><div class="metric-value" id="disk-value">—</div><div class="metric-sub" id="disk-sub">Used / total</div><div class="meter"><span id="disk-bar"></span></div></div>
+  <div class="metric"><div class="metric-head"><span>Network received</span></div><div class="metric-value" id="rx-value">—</div><div class="metric-sub">Since server start</div></div>
+  <div class="metric"><div class="metric-head"><span>Network sent</span></div><div class="metric-value" id="tx-value">—</div><div class="metric-sub">Since server start</div></div>
+  <div class="metric"><div class="metric-head"><span>Uptime</span></div><div class="metric-value" id="uptime-value">—</div><div class="metric-sub" id="host-value">Host information unavailable</div></div>
+ </div>
+ <div class="server-foot" id="server-updated">Live metrics are unavailable until a compatible stats agent is running beside the site. No placeholder figures are shown.</div>
+</div></section>\n<section id="friends"><div class="section-head"><div><div class="kicker">The people around me</div><h2>My little corner</h2></div></div><div class="friend-card"><div><h3>Friends & favourite people</h3><p>A space for the lovely people I meet along the way. This little area is still being put together.</p></div><span class="soon">COMING SOON</span></div></section>
 </main>
 <footer><span>© <span id="year"></span> Claire. All rights reserved.</span><span>“Rebuilding the world.” · <a href="./legal/">Copyright & legal</a></span></footer>
 </div>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent=new Date().getFullYear();\n
+/* Optional host metrics endpoint. Override before this script with:
+   window.SERVER_STATS_ENDPOINT = "https://your-host.example/api/stats";
+   Same-origin /api/stats is used by default. */
+const statsEndpoint=window.SERVER_STATS_ENDPOINT||'/api/stats';
+const metricIds=['cpu','memory','disk'];
+function setMetric(name,used,total){const pct=Number.isFinite(used)&&Number.isFinite(total)&&total>0?Math.max(0,Math.min(100,used/total*100)):null;document.getElementById(name+'-percent').textContent=pct===null?'—':pct.toFixed(1)+'%';document.getElementById(name+'-bar').style.width=pct===null?'0%':pct+'%';document.getElementById(name+'-value').textContent=pct===null?'—':name==='cpu'?pct.toFixed(1)+'%':formatBytes(used);if(name!=='cpu')document.getElementById(name+'-sub').textContent=pct===null?'Usage unavailable':formatBytes(used)+' used of '+formatBytes(total);else document.getElementById(name+'-sub').textContent='Processor utilisation'}
+function formatBytes(n){if(!Number.isFinite(n))return'—';const units=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}return n.toFixed(i?1:0)+' '+units[i]}
+function formatUptime(s){s=Math.max(0,Math.floor(s||0));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return(d?d+'d ':'')+h+'h '+m+'m'}
+async function refreshServerStats(){const state=document.getElementById('server-state'),dot=document.getElementById('server-dot');try{const response=await fetch(statsEndpoint,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(data.status!=='ok'||!data.metrics)throw new Error('Invalid stats response');const m=data.metrics;setMetric('cpu',m.cpu?.percent,100);setMetric('memory',m.memory?.used,m.memory?.total);setMetric('disk',m.disk?.used,m.disk?.total);document.getElementById('rx-value').textContent=formatBytes(m.network?.received);document.getElementById('tx-value').textContent=formatBytes(m.network?.sent);document.getElementById('uptime-value').textContent=formatUptime(m.uptime);document.getElementById('host-value').textContent=[m.hostname,m.platform].filter(Boolean).join(' · ')||'Host online';document.getElementById('server-updated').textContent='Last updated '+new Date().toLocaleTimeString()+' · Metrics reflect the environment visible to the stats agent.';state.textContent='Live · connected to hosting environment';dot.style.background='var(--pink)'}catch(error){state.textContent='Stats agent not connected';dot.style.background='var(--ink)';document.getElementById('server-updated').textContent='No live server metrics are available. Deploy the optional server/stats-server.js agent and expose it at '+statsEndpoint+'. This section will retry automatically.'}}
+refreshServerStats();setInterval(refreshServerStats,15000);
+
 const gate=document.getElementById('legal-gate'),check=document.getElementById('legal-check'),continueButton=document.getElementById('legal-continue');
 try{if(localStorage.getItem('claire-legal-consent-v1')==='accepted')gate.hidden=true}catch(e){}
 check.addEventListener('change',()=>continueButton.disabled=!check.checked);
