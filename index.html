@@ -41,7 +41,8 @@ section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-bet
 .server-foot{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.6}
 @media(max-width:720px){.server-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric-value{font-size:22px}}
 @media(max-width:390px){.server-grid{grid-template-columns:1fr}}
-\nfooter{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
+
+footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px}
 .gate{position:fixed;inset:0;z-index:20;background:var(--ink);display:grid;place-items:center;padding:22px}.gate[hidden]{display:none}.gate-panel{width:min(510px,100%);background:var(--pale);color:var(--ink);border-radius:24px;padding:30px;border:2px solid var(--pink)}.gate-kicker{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.gate h2{font-size:34px;letter-spacing:-.06em;margin:10px 0}.gate p{font-size:14px;line-height:1.75;color:var(--muted)}.gate-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}.gate-actions a{font-size:12px;font-weight:800;text-decoration:underline}.gate button{border:0;border-radius:12px;padding:13px 18px;background:var(--pink);color:var(--ink);font-weight:800;cursor:pointer}.gate button:disabled{opacity:.45;cursor:not-allowed}.agree-row{display:flex;align-items:flex-start;gap:10px;font-size:12px;font-weight:700;margin-top:20px}.agree-row input{accent-color:var(--pink);width:16px;height:16px;flex:none}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding:60px 0 35px;gap:25px}.art{height:285px}.navlinks{gap:13px;font-size:11px}.about-card{grid-template-columns:1fr}.repos{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:8px}.friend-card{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 </style>
@@ -87,12 +88,14 @@ section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-bet
   <div class="metric"><div class="metric-head"><span>Uptime</span></div><div class="metric-value" id="uptime-value">—</div><div class="metric-sub" id="host-value">Host information unavailable</div></div>
  </div>
  <div class="server-foot" id="server-updated">Live metrics are unavailable until a compatible stats agent is running beside the site. No placeholder figures are shown.</div>
-</div></section>\n<section id="friends"><div class="section-head"><div><div class="kicker">The people around me</div><h2>My little corner</h2></div></div><div class="friend-card"><div><h3>Friends & favourite people</h3><p>A space for the lovely people I meet along the way. This little area is still being put together.</p></div><span class="soon">COMING SOON</span></div></section>
+</div></section>
+<section id="friends"><div class="section-head"><div><div class="kicker">The people around me</div><h2>My little corner</h2></div></div><div class="friend-card"><div><h3>Friends & favourite people</h3><p>A space for the lovely people I meet along the way. This little area is still being put together.</p></div><span class="soon">COMING SOON</span></div></section>
 </main>
 <footer><span>© <span id="year"></span> Claire. All rights reserved.</span><span>“Rebuilding the world.” · <a href="./legal/">Copyright & legal</a></span></footer>
 </div>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();\n
+document.getElementById('year').textContent=new Date().getFullYear();
+
 /* Optional host metrics endpoint. Override before this script with:
    window.SERVER_STATS_ENDPOINT = "https://your-host.example/api/stats";
    Same-origin /api/stats is used by default. */
