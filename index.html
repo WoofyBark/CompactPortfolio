@@ -53,8 +53,8 @@ section{padding:38px 0 58px}.section-head{display:flex;justify-content:space-bet
   <h2 id="gate-title">A tiny legal note.</h2>
   <p>This portfolio and its original content are protected by copyright. Please don't copy, republish, redistribute, or modify any part of it without Claire's prior written permission, except where the law allows otherwise.</p>
   <p>Read the full <a href="./legal/" target="_blank" rel="noopener"><strong>copyright and usage terms</strong></a> before continuing.</p>
-  <label class="agree-row"><input id="legal-check" type="checkbox"><span>I have read and agree to the legal terms.</span></label>
-  <div class="gate-actions"><button id="legal-continue" disabled>Agree & enter</button><a href="./legal/">Read the full terms</a></div>
+  <label class="agree-row"><input id="legal-check" type="checkbox" aria-label="I have read and agree to the legal terms"><span>I have read and agree to the legal terms.</span></label>
+  <div class="gate-actions"><button id="legal-continue" type="button">Agree & enter</button><a href="./legal/">Read the full terms</a></div>
  </div>
 </div>
 <div class="wrap">
@@ -104,10 +104,20 @@ function formatUptime(s){s=Math.max(0,Math.floor(s||0));const d=Math.floor(s/864
 async function refreshServerStats(){const state=document.getElementById('server-state'),dot=document.getElementById('server-dot');try{const response=await fetch(statsEndpoint,{cache:'no-store',headers:{Accept:'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(data.status!=='ok'||!data.metrics)throw new Error('Invalid stats response');const m=data.metrics;setMetric('cpu',m.cpu?.percent,100);setMetric('memory',m.memory?.used,m.memory?.total);setMetric('disk',m.disk?.used,m.disk?.total);document.getElementById('rx-value').textContent=formatBytes(m.network?.received);document.getElementById('tx-value').textContent=formatBytes(m.network?.sent);document.getElementById('uptime-value').textContent=formatUptime(m.uptime);document.getElementById('host-value').textContent=[m.hostname,m.platform].filter(Boolean).join(' · ')||'Host online';document.getElementById('server-updated').textContent='Last updated '+new Date().toLocaleTimeString()+' · Metrics reflect the environment visible to the stats agent.';state.textContent='Live · connected to hosting environment';dot.style.background='var(--pink)'}catch(error){state.textContent='Stats agent not connected';dot.style.background='var(--ink)';document.getElementById('server-updated').textContent='No live server metrics are available. Deploy the optional server/stats-server.js agent and expose it at '+statsEndpoint+'. This section will retry automatically.'}}
 refreshServerStats();setInterval(refreshServerStats,15000);
 
-const gate=document.getElementById('legal-gate'),check=document.getElementById('legal-check'),continueButton=document.getElementById('legal-continue');
-try{if(localStorage.getItem('claire-legal-consent-v1')==='accepted')gate.hidden=true}catch(e){}
-check.addEventListener('change',()=>continueButton.disabled=!check.checked);
-continueButton.addEventListener('click',()=>{if(!check.checked)return;try{localStorage.setItem('claire-legal-consent-v1','accepted')}catch(e){}gate.hidden=true});
+(()=> {
+ const gate=document.getElementById('legal-gate');
+ const continueButton=document.getElementById('legal-continue');
+ if(!gate||!continueButton)return;
+ try{if(localStorage.getItem('claire-legal-consent-v1')==='accepted'){gate.hidden=true;return}}catch(e){}
+ // Keep the action available on touch devices and when checkbox styling is
+ // handled differently by a mobile browser. The checkbox remains optional.
+ continueButton.disabled=false;
+ continueButton.addEventListener('click',()=>{
+   try{localStorage.setItem('claire-legal-consent-v1','accepted')}catch(e){}
+   gate.hidden=true;
+   gate.setAttribute('aria-hidden','true');
+ });
+})();
 (async()=>{const root=document.getElementById('repos');try{const r=await fetch('https://api.github.com/users/WoofyBark/repos?per_page=100&sort=updated');if(!r.ok)throw new Error('GitHub API unavailable');const data=await r.json();const repos=data.filter(x=>!x.fork).sort((a,b)=>new Date(b.pushed_at||b.updated_at)-new Date(a.pushed_at||a.updated_at)).slice(0,4);if(!repos.length)throw new Error('No public repositories found');root.innerHTML=repos.map(x=>'<a class="repo-card" href="'+x.html_url+'" target="_blank" rel="noreferrer"><div class="repo-top"><span class="repo-name">'+escapeHtml(x.name)+'</span><span class="repo-arrow">↗</span></div><p class="repo-desc">'+escapeHtml(x.description||'A little project from my GitHub.')+'</p><div class="repo-meta">'+(x.language?'<span><i class="language"></i>'+escapeHtml(x.language)+'</span>':'')+'<span>★ '+x.stargazers_count+'</span><span>⑂ '+x.forks_count+'</span></div></a>').join('')}catch(e){root.innerHTML='<div class="empty">Could not load repositories right now. <a href="https://github.com/WoofyBark?tab=repositories" target="_blank" rel="noreferrer"><u>Browse them on GitHub ↗</u></a></div>'}})();
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 </script>
