@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff2f8">
+<meta name="description" content="Claire — rebuilding the world, one little project at a time.">
+<title>Claire — Rebuilding the world.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+:root{--ink:#382b35;--muted:#887481;--pink:#ef8fbd;--hot:#df6fa8;--pale:#fff2f8;--line:#f2dce8;--white:#fffdfd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 8% 5%,#ffe2ef 0,transparent 35%),radial-gradient(ellipse at 92% 25%,#f8e5ff 0,transparent 32%),#fff9fc;min-height:100vh}
+a{color:inherit;text-decoration:none}.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f2e3eb}
+.brand{font-weight:800;letter-spacing:-.06em;font-size:22px}.brand span{color:var(--hot)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:13px;font-weight:600}.navlinks a:hover{color:var(--hot)}
+.hero{padding:100px 0 76px;display:grid;grid-template-columns:1.35fr .65fr;gap:50px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;background:#fff;border:1px solid var(--line);border-radius:99px;color:#b35b88;font-size:12px;font-weight:700;box-shadow:0 5px 18px #e8b8d329}
+.dot{width:7px;height:7px;background:#e88ab7;border-radius:50%;box-shadow:0 0 0 4px #fce5f0}
+h1{font-size:clamp(54px,8vw,92px);line-height:.98;letter-spacing:-.075em;margin:25px 0 20px;font-weight:800}h1 em{font-family:'Playfair Display',serif;font-weight:600;color:var(--hot);letter-spacing:-.06em}
+.intro{font-size:17px;line-height:1.85;color:#756572;max-width:620px}.intro strong{color:#493642}
+.quote{font-family:'Playfair Display',serif;font-style:italic;color:#b35b88;font-size:22px;margin:25px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{padding:12px 18px;border-radius:13px;background:var(--hot);color:white;font-weight:700;font-size:13px;box-shadow:0 8px 20px #df6fa833}.btn.alt{background:#fff;color:#80566e;border:1px solid var(--line);box-shadow:none}
+.art{height:340px;border-radius:34px;background:linear-gradient(145deg,#f9c7df,#f4d7f4 60%,#fce8ef);position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 22px 55px #d78db52b;border:1px solid #fff}
+.art:before,.art:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;width:260px;height:260px}.art:after{width:190px;height:190px}
+.heart{font-size:104px;filter:drop-shadow(0 12px 15px #c36a9a45);z-index:1;transform:rotate(-9deg)}
+.spark{position:absolute;color:white;font-size:25px}.s1{top:42px;left:45px}.s2{right:48px;top:75px;font-size:19px}.s3{bottom:48px;left:65px;font-size:17px}.sticker{position:absolute;bottom:28px;right:24px;background:#fff;color:#a85a83;border-radius:14px;padding:10px 14px;font-size:11px;font-weight:800;transform:rotate(5deg)}
+section{padding:42px 0 62px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.18em;color:#bd79a0;font-weight:800}.section-head h2{font-size:31px;letter-spacing:-.055em;margin:7px 0 0}.section-note{font-size:12px;color:var(--muted)}
+.about-card,.repo-card,.friend-card{background:#fffdfd;border:1px solid var(--line);border-radius:21px;box-shadow:0 10px 30px #e8b8d315}
+.about-card{padding:25px 28px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.about-card p{color:#786875;line-height:1.8;font-size:14px;margin:0}.tags{display:flex;gap:8px;flex-wrap:wrap;align-content:start}.tag{padding:8px 11px;border-radius:99px;background:#fff0f7;color:#a75b82;font-size:11px;font-weight:700}
+.repos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.repo-card{padding:19px 20px;transition:.2s}.repo-card:hover{transform:translateY(-3px);border-color:#eab5d0;box-shadow:0 14px 30px #e8b8d32c}.repo-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.repo-name{font-weight:800;font-size:15px}.repo-arrow{color:#c47ca1}.repo-desc{font-size:12px;color:#887783;line-height:1.6;margin:11px 0 16px;min-height:38px}.repo-meta{display:flex;gap:14px;color:#a08797;font-size:11px}.language{width:7px;height:7px;display:inline-block;border-radius:50%;background:#e58bb7;margin-right:5px}
+.loading,.empty{grid-column:1/-1;color:#9b8492;font-size:13px;padding:22px;border:1px dashed #e8c5d8;border-radius:18px;text-align:center}
+.friend-card{padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#fff,#fff2f8)}.friend-card h3{font-size:21px;margin:0 0 8px;letter-spacing:-.04em}.friend-card p{color:#8a7784;font-size:13px;margin:0}.soon{font-size:10px;letter-spacing:.13em;font-weight:800;color:#b45c88;background:#ffe5f1;padding:9px 12px;border-radius:99px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;color:#a38f9b;font-size:11px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:65px 0 35px;gap:32px}.art{height:230px;max-width:100%}.heart{font-size:82px}.navlinks{gap:13px;font-size:11px}.about-card{grid-template-columns:1fr}.repos{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:8px}.friend-card{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#">claire<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#work">My work</a><a href="#friends">Friends</a><a href="https://github.com/WoofyBark" target="_blank" rel="noreferrer">GitHub ↗</a></div></nav>
+<main>
+<header class="hero">
+<div><div class="eyebrow"><span class="dot"></span> just a girl making things on the internet</div>
+<h1>Hey, I'm<br><em>Claire.</em></h1>
+<p class="intro">I'm a transgender girl who likes to make AI slop for fun! I mostly create <strong>AI-assisted software</strong> and publish it through <strong>Astral Laboratories</strong> — a nonprofit, open-source project built around making useful things and sharing them with everyone.</p>
+<div class="quote">“Rebuilding the world.”</div>
+<div class="actions"><a class="btn" href="#work">Explore my projects ↗</a><a class="btn alt" href="https://github.com/WoofyBark" target="_blank" rel="noreferrer">Find me on GitHub</a></div></div>
+<div class="art" aria-label="Pink heart illustration"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="heart">♡</div><div class="sticker">made with a little chaos</div></div>
+</header>
+<section id="about"><div class="section-head"><div><div class="kicker">A little introduction</div><h2>Behind the screen</h2></div><div class="section-note">curious mind · open-source heart</div></div>
+<div class="about-card"><p>Most of my time goes into building software, experimenting with ideas, and seeing how far a tiny concept can go. I enjoy the messy process of turning “what if?” into something people can actually use. A lot of that work lives under the Astral Laboratories name.</p><div class="tags"><span class="tag">AI-assisted development</span><span class="tag">Open source</span><span class="tag">Web projects</span><span class="tag">Learning by building</span><span class="tag">Astral Laboratories</span></div></div></section>
+<section id="work"><div class="section-head"><div><div class="kicker">Things I've been making</div><h2>Recent repositories</h2></div><div class="section-note">pulled live from GitHub</div></div><div class="repos" id="repos"><div class="loading">A moment… fetching my latest projects ♡</div></div></section>
+<section id="friends"><div class="section-head"><div><div class="kicker">The people around me</div><h2>My little corner</h2></div></div><div class="friend-card"><div><h3>Friends & favourite people</h3><p>A space for the lovely people I meet along the way. This little area is still being put together.</p></div><span class="soon">COMING SOON</span></div></section>
+</main>
+<footer><span>© <span id="year"></span> Claire. Made with ♡</span><span>“Rebuilding the world.”</span></footer>
+</div>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(async()=>{const root=document.getElementById('repos');try{const r=await fetch('https://api.github.com/users/WoofyBark/repos?per_page=100&sort=updated');if(!r.ok)throw new Error('GitHub API unavailable');const data=await r.json();const repos=data.filter(x=>!x.fork).sort((a,b)=>new Date(b.pushed_at||b.updated_at)-new Date(a.pushed_at||a.updated_at)).slice(0,4);if(!repos.length)throw new Error('No public repositories found');root.innerHTML=repos.map(x=>'<a class="repo-card" href="'+x.html_url+'" target="_blank" rel="noreferrer"><div class="repo-top"><span class="repo-name">'+escapeHtml(x.name)+'</span><span class="repo-arrow">↗</span></div><p class="repo-desc">'+escapeHtml(x.description||'A little project from my GitHub.')+'</p><div class="repo-meta">'+(x.language?'<span><i class="language"></i>'+escapeHtml(x.language)+'</span>':'')+'<span>★ '+x.stargazers_count+'</span><span>⑂ '+x.forks_count+'</span></div></a>').join('')}catch(e){root.innerHTML='<div class="empty">Could not load repositories right now. <a href="https://github.com/WoofyBark?tab=repositories" target="_blank" rel="noreferrer"><u>Browse them on GitHub ↗</u></a></div>'}})();
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+</body></html>
